@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>🍬 Sweet Match Saga</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- SCREENS -->
+<div id="screen-menu" class="screen active">
+  <div class="menu-bg">
+    <div class="candy-rain" id="candyRain"></div>
+  </div>
+  <div class="menu-content">
+    <h1 class="game-title">
+      <span class="title-sweet">Sweet</span>
+      <span class="title-match">Match</span>
+      <span class="title-saga">Saga</span>
+    </h1>
+    <p class="tagline">Crush. Combo. Conquer.</p>
+    <button class="btn btn-play" id="btnPlay">▶ PLAY</button>
+    <button class="btn btn-levels" id="btnLevels">🏆 LEVELS</button>
+    <div class="menu-footer">
+      <span>🔊</span>
+      <label class="toggle">
+        <input type="checkbox" id="soundToggle" checked />
+        <span class="slider"></span>
+      </label>
+      <span>Sound</span>
+    </div>
+  </div>
+</div>
+
+<div id="screen-levels" class="screen">
+  <div class="levels-header">
+    <button class="btn-back" id="backFromLevels">← Back</button>
+    <h2>Choose Level</h2>
+  </div>
+  <div class="levels-grid" id="levelsGrid"></div>
+</div>
+
+<div id="screen-game" class="screen">
+  <div class="game-header">
+    <button class="btn-back" id="backFromGame">←</button>
+    <div class="hud-item">
+      <div class="hud-label">LEVEL</div>
+      <div class="hud-value" id="hudLevel">1</div>
+    </div>
+    <div class="hud-item">
+      <div class="hud-label">SCORE</div>
+      <div class="hud-value" id="hudScore">0</div>
+    </div>
+    <div class="hud-item">
+      <div class="hud-label">MOVES</div>
+      <div class="hud-value" id="hudMoves">20</div>
+    </div>
+    <div class="hud-item">
+      <div class="hud-label">GOAL</div>
+      <div class="hud-value" id="hudGoal">500</div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+    <span class="progress-label" id="progressLabel">0%</span>
+  </div>
+  <div class="board-wrap">
+    <canvas id="gameCanvas"></canvas>
+    <div id="floatingTexts"></div>
+  </div>
+  <div class="powerup-bar">
+    <button class="powerup-btn" id="puBomb" title="Bomb">💣 <span id="puBombCount">2</span></button>
+    <button class="powerup-btn" id="puLightning" title="Lightning">⚡ <span id="puLightCount">2</span></button>
+    <button class="powerup-btn" id="puColorBomb" title="Color Bomb">🌈 <span id="puColorCount">1</span></button>
+  </div>
+</div>
+
+<div id="screen-win" class="screen">
+  <div class="overlay-content">
+    <div class="overlay-emoji">🏆</div>
+    <h2>Level Complete!</h2>
+    <div class="stars" id="winStars"></div>
+    <div class="win-score">Score: <span id="winScore">0</span></div>
+    <div class="win-moves">Moves left: <span id="winMoves">0</span></div>
+    <button class="btn btn-play" id="btnNextLevel">Next Level ▶</button>
+    <button class="btn btn-levels" id="btnBackLevels">🏆 Levels</button>
+  </div>
+</div>
+
+<div id="screen-lose" class="screen">
+  <div class="overlay-content">
+    <div class="overlay-emoji">😢</div>
+    <h2>Out of Moves!</h2>
+    <div class="win-score">Score: <span id="loseScore">0</span></div>
+    <div class="win-moves">Goal: <span id="loseGoal">0</span></div>
+    <button class="btn btn-play" id="btnRetry">🔄 Retry</button>
+    <button class="btn btn-levels" id="btnBackLevels2">🏆 Levels</button>
+  </div>
+</div>
+
+<audio id="sndMatch" src="data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAA..." preload="auto"></audio>
+
+<script src="game.js"></script>
+</body>
+</html>
